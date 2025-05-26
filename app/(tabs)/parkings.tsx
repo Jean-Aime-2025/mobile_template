@@ -84,7 +84,7 @@ export default function Parkings() {
 
         <View
           className="flex flex-row items-center gap-2 bg-gray-200 rounded-full"
-          style={{ paddingHorizontal: 15, paddingVertical: 10 }}
+          style={{ paddingHorizontal: 15, paddingVertical: 2 }}
         >
           <Feather name="search" size={24} color="black" />
           <TextInput

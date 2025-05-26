@@ -18,18 +18,10 @@ type AuthFormProps = {
   title: string;
 };
 
-type AuthFormData = {
-  name?: string;
-  email: string;
-  username: string;
-  password: string;
-};
 
-const AuthForm: React.FC<AuthFormProps> = ({ type, onSubmit, title }) => {
+const SimpleAuthForm: React.FC<AuthFormProps> = ({ type, onSubmit, title }) => {
   const [formData, setFormData] = useState<AuthFormData>({
-    name: '',
     email: '',
-    username: '',
     password: '',
   });
 
@@ -56,19 +48,6 @@ const AuthForm: React.FC<AuthFormProps> = ({ type, onSubmit, title }) => {
           <View style={styles.bottomTitleContainer}>
             <PoppinsBold style={{ fontSize: 24 }}>{title}</PoppinsBold>
           </View>
-          {type === 'register' && (
-            <View style={styles.inputGroup}>
-              <PoppinsMedium style={styles.label}>Full Name</PoppinsMedium>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter your full name"
-                placeholderTextColor="#94A3B8"
-                value={formData.name}
-                onChangeText={(text) => handleChange('name', text)}
-                autoCapitalize="words"
-              />
-            </View>
-          )}
 
           <View style={styles.inputGroup}>
             <PoppinsMedium style={styles.label}>Email</PoppinsMedium>
@@ -83,25 +62,11 @@ const AuthForm: React.FC<AuthFormProps> = ({ type, onSubmit, title }) => {
             />
           </View>
 
-          {type === 'register' && (
-            <View style={styles.inputGroup}>
-              <PoppinsMedium style={styles.label}>Username</PoppinsMedium>
-              <TextInput
-                style={styles.input}
-                placeholder="Choose a username"
-                placeholderTextColor="#94A3B8"
-                value={formData.username}
-                onChangeText={(text) => handleChange('username', text)}
-                autoCapitalize="none"
-              />
-            </View>
-          )}
-
           <View style={styles.inputGroup}>
             <PoppinsMedium style={styles.label}>Password</PoppinsMedium>
             <TextInput
               style={styles.input}
-              placeholder="Create a password"
+              placeholder="Enter your password"
               placeholderTextColor="#94A3B8"
               value={formData.password}
               onChangeText={(text) => handleChange('password', text)}
@@ -114,7 +79,6 @@ const AuthForm: React.FC<AuthFormProps> = ({ type, onSubmit, title }) => {
               {type === 'login' ? 'Login' : 'Register'}
             </PoppinsMedium>
           </TouchableOpacity>
-
           <BottomLinks type={type} />
         </View>
       </KeyboardAvoidingView>
@@ -141,7 +105,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     color: '#334155',
-    marginBottom: 8,
+    marginBottom: 4,
     marginLeft: 5,
   },
   input: {
@@ -155,10 +119,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     color: '#0F172A',
     fontFamily: 'Poppins-Regular',
-  },
-  placeholderStyle: {
-    fontSize: 14,
-    color: '#94A3B8',
   },
   button: {
     width: '100%',
@@ -180,4 +140,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AuthForm;
+export default SimpleAuthForm;

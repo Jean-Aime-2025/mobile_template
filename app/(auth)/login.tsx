@@ -1,17 +1,24 @@
-import AuthForm from '@/components/common/AuthForm';
-import React from 'react';
-import { View } from 'react-native';
+import AuthForm from "@/components/common/AuthForm";
+import { auth } from "@/firebase/firebaseConfig";
+import { useRouter } from "expo-router";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { Alert, View } from "react-native";
 
-const Login = () => {
-  const handleSubmit = (data: AuthFormData) => {
-    console.log('Login data:', data);
+export default function Login () {
+  const router = useRouter();
+
+  const handleSubmit = async (data: AuthFormData) => {
+    try {
+      await signInWithEmailAndPassword(auth, data.email, data.password);
+      router.replace("/(tabs)"); 
+    } catch (error: any) {
+      Alert.alert("Login Error", error.message);
+    }
   };
 
   return (
     <View style={{ flex: 1 }}>
-      <AuthForm type="login" onSubmit={handleSubmit} title='Login' />
+      <AuthForm type="login" onSubmit={handleSubmit} title="Login" />
     </View>
   );
 };
-
-export default Login;

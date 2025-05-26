@@ -6,9 +6,13 @@ import {
   PoppinsRegular,
   PoppinsMedium,
 } from '@/components/StyledText';
+import { useTodos } from '@/hooks/useTodo';
 
-export default function Parkings() {
+export default function Actions() {
   const [activeTab, setActiveTab] = useState<'enter' | 'exit'>('enter');
+  const { todos } = useTodos();
+
+  // console.log(todos)
 
   return (
     <SafeAreaView className="bg-background flex-1">

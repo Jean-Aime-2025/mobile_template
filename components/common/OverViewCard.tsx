@@ -5,7 +5,7 @@ import { PoppinsRegular, PoppinsSemiBold } from '../StyledText';
 const OverViewCard = ({ title, value }: { title: string; value: string }) => {
   return (
     <View className="bg-primary rounded-2xl p-4 w-[48%] flex-col gap-7">
-      <PoppinsSemiBold className="text-base text-gray-800 dark:text-white">
+      <PoppinsSemiBold className="text-base text-white">
         {title}
       </PoppinsSemiBold>
       <PoppinsRegular
